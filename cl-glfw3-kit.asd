@@ -3,7 +3,7 @@
 (defsystem "cl-glfw3-kit"
   :description "Common Lisp bindings for GLFW3 window, input, and context management"
   :long-description "cl-glfw3-kit provides SB-ALIEN bindings for GLFW3. See
-docs/src/getting-started.md for the library path configuration."
+docs/src/getting-started.org for the library path configuration."
   :author "takeokunn <bararararatty@gmail.com>"
   :maintainer "takeokunn <bararararatty@gmail.com>"
   :license "MIT"

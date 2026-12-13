@@ -5,7 +5,13 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.5.0";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -31,6 +37,7 @@
       self,
       nixpkgs,
       cl-nix-forge,
+      orgsite,
       cl-weave,
       cl-boundary-kit,
       treefmt-nix,
@@ -87,7 +94,9 @@
         env.CL_GLFW3_KIT_LIBRARY = glfwLibraryPath ctx.pkgs;
       };
 
+      # orgsite validates links and navigation in the checks.docs gate.
       docs.root = ./docs;
+      docs.orgsite = orgsite;
 
       treefmt.evalModule = treefmt-nix.lib.evalModule;
 
@@ -100,8 +109,8 @@
               ''
                 cd ${self}
                 if grep -rniE 'TODO|FIXME|XXX|adapter|backward.?compat' \
-                    --include='*.lisp' --include='*.asd' --include='*.md' \
-                    src t docs README.md; then
+                    --include='*.lisp' --include='*.asd' --include='*.org' \
+                    src t docs README.org; then
                   echo "Forbidden marker found above -- this project keeps zero" >&2
                   echo "TODO/FIXME/XXX/adapter/backward-compat markers." >&2
                   exit 1
